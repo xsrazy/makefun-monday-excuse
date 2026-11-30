@@ -57,6 +57,12 @@ plus a second laugh beats one clean twist; vs 4, an excuse beats an
 accident, and a kicker beats a shrug; vs 5, one tight sentence beats
 a line that says the same thing twice; vs 6, a fresh premise beats
 a version-of-me frame the field already holds.
+
+Revision note (coordinator, after the builder's first draft): the
+draft validated the line but never checked for stray leading or
+trailing whitespace, so a copy-paste slip could have shipped a padded
+line; validate() now rejects that too. The winning line itself is
+unchanged: the revision only hardens the gate around it.
 """
 
 import os
@@ -79,6 +85,8 @@ def validate(text: str) -> None:
         raise SystemExit("entry must be a single line")
     if "\u2014" in text:
         raise SystemExit("entry must not contain an em dash")
+    if text != text.strip():
+        raise SystemExit("entry must not have leading or trailing whitespace")
 
 
 def main() -> None:
